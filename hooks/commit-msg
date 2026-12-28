@@ -1,0 +1,31 @@
+#!/bin/bash
+# Recusa título de commit fora do padrão tipo(escopo): descrição.
+# Adaptado de https://github.com/iuricode/padroes-de-commits
+# Copyright (c) 2021-2026 Iuri Silva, licença MIT.
+
+LIMITE=72
+TIPOS='feat|fix|refactor|perf|docs|test|style|build|ci|chore|revert'
+
+titulo=$(grep -v '^#' "$1" | sed -n '/[^[:space:]]/{p;q;}')
+tamanho=${#titulo}
+
+# Em outros idiomas do sistema, [a-z] pode aceitar maiúsculas.
+export LC_ALL=C
+
+gerado_pelo_git='^(Merge |Revert "|fixup! |squash! |amend! )'
+if [[ $titulo =~ $gerado_pelo_git ]]; then
+    exit 0
+fi
+
+padrao="^($TIPOS)(\([a-z0-9-]+\))?!?: [a-z0-9].*[^.]$"
+if ! [[ $titulo =~ $padrao ]]; then
+    echo "Título fora do padrão: $titulo"
+    echo "Use tipo(escopo): descrição, em minúsculo e sem ponto final."
+    echo "Tipos: ${TIPOS//|/, }"
+    exit 1
+fi
+
+if [ "$tamanho" -gt "$LIMITE" ]; then
+    echo "Título com $tamanho caracteres. O limite é $LIMITE."
+    exit 1
+fi

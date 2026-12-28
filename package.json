@@ -1,0 +1,14 @@
+{
+  "name": "coding-standards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Padrão de código e de commits, com hook do git e skill para agentes de IA.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
